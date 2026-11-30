@@ -212,12 +212,14 @@ collections:
         hint: "Scale only. Optional: one label per point in order starting at the minimum. Overrides the min/max labels"
         field: { label: Point label, name: point_label, widget: string }
       - { label: Maximum choices, name: max_selections, widget: number, value_type: int, min: 1, required: false, hint: "Multi select only. The most options the user can tick. Leave empty for no limit" }
+      - { label: Minimum choices, name: min_selections, widget: number, value_type: int, min: 1, required: false, hint: "Multi select only. The fewest options the user must tick. Leave empty for at least one. For exactly two, set minimum and maximum to 2" }
+      - { label: Options from earlier answers, name: options_from, widget: relation, collection: questions, value_field: question_id, search_fields: [prompt, question_id], display_fields: [question_id, prompt], multiple: true, required: false, hint: "Multi select only. Pick single select, multi select or dropdown questions: the user then chooses among the options they chose in them, in this order, and the question needs no options of its own. A chosen option with a text field (Other) shows the text the user typed. Only in sessions, and the source questions must come before this question in the session" }
       - label: Options
         name: options
         widget: list
         required: false
         summary: "{{fields.label}}"
-        hint: "Single select, multi select, toggle and dropdown only. The answer is stored as the option Value, not its position or label, so labels can be reworded and options added, removed or reordered after launch. Never change a Value once answers exist"
+        hint: "Single select, multi select, toggle and dropdown only. Leave empty when Options from earlier answers is set. The answer is stored as the option Value, not its position or label, so labels can be reworded and options added, removed or reordered after launch. Never change a Value once answers exist"
         fields:
           - { label: Value, name: value, widget: string, pattern: ['^[a-z0-9_]+$', 'Lowercase letters, digits, underscores'], hint: "e.g. a_bit_tense. This is what is saved with the answer. Unique within the question. Never change it once answers exist" }
           - { label: Label, name: label, widget: string, hint: "What the user sees. Can be reworded at any time" }
